@@ -1,0 +1,122 @@
+/* ============================================================================
+   POMBO TECH — PALETAS ADAPTATIVAS PARA DALTONISMO, ACROMATOPSIA E BAIXA VISÃO
+   ============================================================================ */
+
+html[data-font-scale="menor"] {
+  --font-size-base: 14.5px;
+}
+
+html[data-font-scale="normal"] {
+  --font-size-base: 16px;
+}
+
+html[data-font-scale="maior"] {
+  --font-size-base: 19px;
+}
+
+html[data-theme="alto-contraste"] {
+  --color-primary: #FFE600;
+  --color-primary-dark: #FFD000;
+  --color-primary-soft: #262200;
+  --color-accent: #00FFFF;
+  --color-accent-dark: #00D6D6;
+  --color-bg: #000000;
+  --color-surface: #0A0A0A;
+  --color-surface-alt: #141414;
+  --color-header-bg: #000000;
+  --color-text: #ffffff;
+  --color-text-muted: #E5E5E5;
+  --color-border: #FFFFFF;
+
+  --color-status-ok-bg: #002B36;
+  --color-status-ok-text: #7FDBFF;
+  --color-status-ok-border: #7FDBFF;
+
+  --color-status-warn-bg: #332B00;
+  --color-status-warn-text: #FFE600;
+  --color-status-warn-border: #FFE600;
+
+  --color-status-err-bg: #3B0014;
+  --color-status-err-text: #FF85A1;
+  --color-status-err-border: #FF85A1;
+
+  --focus-ring: 4px solid #FFE600;
+}
+
+html[data-theme="alto-contraste"] .btn-primary {
+  color: #000000;
+  font-weight: 900;
+}
+
+html[data-theme="alto-contraste"] .pill-novo {
+  color: #000000;
+}
+
+html[data-theme="protanopia"] {
+  --color-primary: #0052CC;
+  --color-primary-dark: #003E99;
+  --color-primary-soft: #E6F0FF;
+  --color-accent: #F2B705;
+  --color-accent-dark: #D19D00;
+
+  --color-status-ok-bg: #E6F0FF;
+  --color-status-ok-text: #003E99;
+  --color-status-ok-border: #003E99;
+
+  --color-status-warn-bg: #FFF8E1;
+  --color-status-warn-text: #664D00;
+  --color-status-warn-border: #8C6A00;
+
+  --color-status-err-bg: #F2F2F2;
+  --color-status-err-text: #111111;
+  --color-status-err-border: #111111;
+}
+
+html[data-theme="tritanopia"] {
+  --color-primary: #9E0059;
+  --color-primary-dark: #750042;
+  --color-primary-soft: #FCE6F2;
+  --color-accent: #2EC4B6;
+  --color-accent-dark: #209E92;
+
+  --color-status-ok-bg: #E0F7F5;
+  --color-status-ok-text: #005766;
+  --color-status-ok-border: #005766;
+
+  --color-status-warn-bg: #FCE6F2;
+  --color-status-warn-text: #750042;
+  --color-status-warn-border: #750042;
+
+  --color-status-err-bg: #1F1F1F;
+  --color-status-err-text: #FFFFFF;
+  --color-status-err-border: #FFFFFF;
+}
+
+html[data-theme="escala-cinza"] {
+  filter: grayscale(100%);
+  --color-primary: #2B2B2B;
+  --color-primary-dark: #111111;
+  --color-primary-soft: #E8E8E8;
+  --color-accent: #D6D6D6;
+  --color-accent-dark: #BDBDBD;
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

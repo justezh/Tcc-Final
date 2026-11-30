@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="padrao" data-font-scale="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pombo Tech — Periféricos, Hardware e Escambo Tecnológico</title>
+  <meta name="description" content="Loja minimalista de periféricos e hardware novos e usados com sistema de troca (escambo) e acessibilidade avançada para daltonismo.">
+  <link rel="icon" type="image/png" href="/static/img/favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+  <div id="aria-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" data-nav="inicio" aria-label="Pombo Tech — Página inicial">
+        <img
+          id="brand-logo-img"
+          src="/static/img/logo.png"  
+          alt="Pombo Tech - loja de periféricos e hardware"
+          class="brand-logo brand-logo-desktop"
+          width="210"
+          height="56"
+        >
+        <img
+          id="brand-logo-mobile"
+          src="/static/img/logo-compact.png"
+          alt="Pombo Tech - loja de periféricos e hardware"
+          class="brand-logo brand-logo-mobile"
+          width="48"
+          height="48"
+        >
+      </a>
+
+      <form id="form-busca-global" class="header-search" role="search" aria-label="Buscar produtos na loja">
+        <label for="input-busca-global" class="sr-only">Buscar periféricos ou hardware</label>
+        <input
+          type="search"
+          id="input-busca-global"
+          name="busca"
+          placeholder="Buscar headset, teclado, GPU, SSD..."
+          autocomplete="off"
+        >
+        <button type="submit" class="btn-icon-header" aria-label="Executar busca">
+          <i class="fa-sharp fa-solid fa-magnifying-glass"></i>
+          <span aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <nav class="header-actions" aria-label="Ações rápidas">
+        <button
+          id="btn-abrir-acessibilidade"
+          class="btn-header btn-header-a11y"
+          aria-haspopup="dialog"
+          aria-controls="painel-acessibilidade"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-eye" aria-hidden="true"></i>
+          <span>Acessibilidade</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-abrir-carrinho"
+          class="btn-header"
+          aria-haspopup="dialog"
+          aria-controls="gaveta-carrinho"
+        >
+          <span aria-hidden="true"></span>
+          <span class="hide-sm">Carrinho</span>
+          <span id="badge-carrinho" class="badge-count" aria-label="Itens no carrinho">0</span>
+          <i class="fa-sharp fa-solid fa-truck"></i>
+        </button>
+
+        <button
+          type="button"
+          id="btn-abrir-conta"
+          class="btn-header"
+          aria-haspopup="dialog"
+          aria-controls="modal-conta"
+        >
+          <span aria-hidden="true"></span>
+          <span id="label-usuario-header" class="hide-sm">Entrar</span>
+          <i class="fa-sharp fa-solid fa-circle-user"></i>
+
+        </button>
+
+        <button
+          type="button"
+          id="btn-menu-mobile"
+          class="btn-header btn-hamburger"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+          aria-controls="menu-navegacao-principal"
+        >
+          <span aria-hidden="true"></span>
+        </button>
+      </nav>
+    </div>
+
+    <nav id="menu-navegacao-principal" class="main-nav" aria-label="Navegação principal">
+      <div class="container main-nav-inner">
+        <a href="#inicio" class="nav-link active" data-nav="inicio">Início</a>
+        <a href="#catalogo" class="nav-link" data-nav="catalogo">Catálogo &amp; Filtros</a>
+        <a href="#escambo" class="nav-link" data-nav="escambo">Comprar ou Trocar</a>
+        <a href="#minhas-trocas" class="nav-link" data-nav="minhas-trocas">Minhas Trocas</a>
+        <a href="#meus-pedidos" class="nav-link" data-nav="meus-pedidos">Meus Pedidos</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal" tabindex="-1">
+    <section id="inicio" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-tag">
+            <span aria-hidden="true"></span> HARDWARE &amp; PERIFÉRICOS • NOVOS E USADOS
+          </span>
+          <h1 class="hero-title">
+            Qualidade e preço justo para seu setup!<br>
+          </h1>
+          <p class="hero-subtitle">
+            Peças novas lacradas e seminovas testadas em bancada. Compre à vista no Pix,
+            parcele sem burocracia ou ofereça seu hardware usado como parte da troca.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#catalogo" class="btn btn-primary" data-nav="catalogo">
+              <span aria-hidden="true"></span> Explorar Catálogo
+            </a>
+            <a href="#escambo" class="btn btn-secondary" data-nav="escambo">
+              <span aria-hidden="true"></span> Propor Troca (Escambo)
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-showcase" aria-roledescription="carrossel" aria-label="Produtos em destaque">
+          <div class="carousel-header-controls">
+            <div class="condition-toggle-group" role="group" aria-label="Filtrar destaques por condição do produto">
+              <button
+                type="button"
+                id="toggle-destaque-novo"
+                class="btn-toggle-condition active"
+                data-condicao="novo"
+                aria-pressed="true"
+              >
+                <span aria-hidden="true"></span> Novos
+              </button>
+              <button
+                type="button"
+                id="toggle-destaque-usado"
+                class="btn-toggle-condition"
+                data-condicao="usado"
+                aria-pressed="false"
+              >
+                <span aria-hidden="true"></span> Usados
+              </button>
+            </div>
+
+            <div class="carousel-arrows">
+              <button type="button" id="carousel-prev" class="btn-carousel-arrow" aria-label="Produto anterior">
+                <span aria-hidden="true">⬅</span>
+              </button>
+              <button type="button" id="carousel-next" class="btn-carousel-arrow" aria-label="Próximo produto">
+                <span aria-hidden="true">➡</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="carousel-viewport" class="carousel-viewport" tabindex="0"></div>
+          <div id="carousel-dots" class="carousel-dots" role="tablist" aria-label="Selecionar slide em destaque"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="drip-divider" aria-hidden="true"></div>
+
+    <section class="section-block" aria-labelledby="titulo-categorias">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="titulo-categorias" class="section-title">
+            Escolha por Categoria
+            </h2>
+            <p class="section-desc">
+              Toque em uma categoria para abrir apenas os filtros técnicos daquele equipamento.
+            </p>
+          </div>
+          <button type="button" id="btn-ver-todos-produtos" class="btn btn-outline">
+            Ver todos os itens
+          </button>
+        </div>
+
+        <div id="grid-categorias" class="categories-grid"></div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="section-block section-alt" aria-labelledby="titulo-catalogo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="titulo-catalogo" class="section-title">
+            Vitrine de Produtos
+            </h2>
+            <p id="resumo-filtro-ativo" class="section-desc">
+              Exibindo todos os produtos disponíveis.
+            </p>
+          </div>
+
+          <div class="catalog-toolbar">
+            <button
+              type="button"
+              id="btn-abrir-filtro-simples"
+              class="btn btn-primary"
+              aria-haspopup="dialog"
+              aria-controls="gaveta-filtro-simples"
+            >
+              <span aria-hidden="true"></span> Filtro Inteligente
+            </button>
+            <button type="button" id="btn-limpar-filtros-rapido" class="btn btn-outline hidden">
+              <span aria-hidden="true"></span> Limpar Filtros
+            </button>
+          </div>
+        </div>
+
+        <div class="quick-filter-strip" role="group" aria-label="Filtro rápido por condição">
+          <button type="button" class="chip-filter active" data-quick-condicao="">
+            <span aria-hidden="true"></span> Todos
+          </button>
+          <button type="button" class="chip-filter" data-quick-condicao="novo">
+            <span aria-hidden="true"></span> Apenas Novos
+          </button>
+          <button type="button" class="chip-filter" data-quick-condicao="usado">
+            <span aria-hidden="true"></span> Apenas Usados Revisados
+          </button>
+        </div>
+
+        <div id="grid-produtos" class="products-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="escambo" class="section-block" aria-labelledby="titulo-escambo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="titulo-escambo" class="section-title">
+            Comprar ou Trocar (Escambo)
+            </h2>
+            <p class="section-desc">
+              Dê um novo destino ao seu hardware parado ou adquira diretamente com desconto à vista.
+            </p>
+          </div>
+        </div>
+
+        <div class="dual-choice-grid">
+          <article class="choice-card choice-buy">
+            <div class="choice-badge">
+              <span aria-hidden="true"></span> OPÇÃO 01 • COMPRA DIRETA
+            </div>
+            <h3>Comprar com Pagamento Imediato</h3>
+            <p>
+              Escolha qualquer item novo ou usado revisado, simule parcelas no cartão ou aproveite
+              <strong>10% de desconto no Pix</strong> direto na página do produto.
+            </p>
+            <a href="#catalogo" class="btn btn-primary" data-nav="catalogo">
+              <span aria-hidden="true"></span> Ir para a Vitrine
+            </a>
+          </article>
+
+          <article class="choice-card choice-trade">
+            <div class="choice-badge choice-badge-accent">
+              <span aria-hidden="true"></span> OPÇÃO 02 • ESCAMBO TECNOLÓGICO
+            </div>
+            <h3>Trocar Meu Equipamento Usado</h3>
+            <p>
+              Cadastre a peça ou periférico que você possui, escolha o produto da Pombo Tech desejado
+              e acompanhe a avaliação técnica em tempo real.
+            </p>
+            <button type="button" id="btn-focar-form-troca" class="btn btn-secondary">
+              <span aria-hidden="true"></span> Preencher Proposta Abaixo
+            </button>
+          </article>
+        </div>
+
+        <div class="trade-form-wrapper">
+          <form id="form-solicitar-troca" class="accessible-form" novalidate>
+            <h3 class="form-block-title">
+              <span aria-hidden="true"></span> Nova Solicitação de Troca (Escambo)
+            </h3>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="troca-nome-solicitante">Seu nome completo *</label>
+                <input type="text" id="troca-nome-solicitante" required placeholder="Ex.: Lucas Andrade">
+              </div>
+
+              <div class="form-group">
+                <label for="troca-contato">WhatsApp ou E-mail para retorno *</label>
+                <input type="text" id="troca-contato" required placeholder="Ex.: (11) 98888-7777">
+              </div>
+
+              <div class="form-group">
+                <label for="troca-item-nome">Equipamento que você oferece *</label>
+                <input type="text" id="troca-item-nome" required placeholder="Ex.: Teclado Mecânico Switch Blue">
+              </div>
+
+              <div class="form-group">
+                <label for="troca-item-categoria">Categoria do seu item *</label>
+                <select id="troca-item-categoria" required>
+                  <option value="">Selecione a categoria...</option>
+                  <option value="headset">Headset / Áudio</option>
+                  <option value="teclado">Teclado</option>
+                  <option value="mouse">Mouse</option>
+                  <option value="monitor">Monitor</option>
+                  <option value="ssd">SSD / Armazenamento</option>
+                  <option value="ram">Memória RAM</option>
+                  <option value="gpu">Placa de Vídeo</option>
+                  <option value="fonte">Fonte de Alimentação</option>
+                  <option value="gabinete">Gabinete</option>
+                  <option value="webcam">Webcam</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="troca-item-estado">Estado de conservação *</label>
+                <select id="troca-item-estado" required>
+                  <option value="Como novo"> Como novo (sem marcas, com caixa)</option>
+                  <option value="Bom estado"> Bom estado (funcionando 100%)</option>
+                  <option value="Marcas de uso">⚠ Com marcas de uso (detalhar abaixo)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="troca-produto-desejado">Produto da Pombo Tech que você deseja *</label>
+                <select id="troca-produto-desejado" required>
+                  <option value="">Carregando catálogo...</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="troca-descricao">Descrição técnica e acessórios inclusos *</label>
+              <textarea
+                id="troca-descricao"
+                rows="3"
+                required
+                placeholder="Informe tempo de uso, se possui caixa, cabos originais e se já passou por manutenção."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="troca-foto">Foto do seu equipamento (opcional — PNG ou JPG)</label>
+              <input type="file" id="troca-foto" accept="image/*">
+              <div id="troca-foto-preview" class="photo-preview-box hidden"></div>
+            </div>
+
+            <div id="feedback-form-troca" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+            <button type="submit" class="btn btn-primary btn-lg">
+              <span aria-hidden="true">✓</span> Enviar Proposta de Troca
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="minhas-trocas" class="section-block section-alt" aria-labelledby="titulo-minhas-trocas">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="titulo-minhas-trocas" class="section-title">
+              Acompanhamento de Trocas
+            </h2>
+            <p class="section-desc">
+              Todos os status combinam cor, ícone e padrão de borda para leitura acessível.
+            </p>
+          </div>
+
+          <div class="trade-mode-switch" role="group" aria-label="Alternar visão de trocas">
+            <button type="button" id="btn-ver-minhas-trocas" class="btn btn-primary">
+              <span aria-hidden="true"></span> Minhas Solicitações
+            </button>
+            <button type="button" id="btn-ver-admin-trocas" class="btn btn-secondary">
+              <span aria-hidden="true"></span> Modo Loja (Aprovar / Recusar)
+            </button>
+          </div>
+        </div>
+
+        <div id="lista-trocas" class="trades-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="meus-pedidos" class="section-block" aria-labelledby="titulo-meus-pedidos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="titulo-meus-pedidos" class="section-title">
+             Meus Pedidos
+            </h2>
+            <p class="section-desc">
+              Histórico de compras simuladas registradas no banco de dados SQLite.
+            </p>
+          </div>
+        </div>
+
+        <div id="lista-pedidos" class="orders-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="acessibilidade-info" class="section-block section-alt" aria-labelledby="titulo-a11y-tcc">
+      
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img
+          id="footer-logo-img"
+          src="/static/img/logo.png"
+          alt="Pombo Tech - loja de periféricos e hardware"
+          width="200"
+          height="54"
+        >
+        <p>
+        Loja online de hardware e periféricos, com produtos novos e usados, além de opções de compra e troca. , com foco em praticidade e acessibilidade.
+        </p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul class="footer-links">
+          <li><a href="#inicio">Início &amp; Destaques</a></li>
+          <li><a href="#catalogo">Catálogo de Produtos</a></li>
+          <li><a href="#escambo">Comprar ou Trocar</a></li>
+          <li><a href="#acessibilidade-info">Recursos de Acessibilidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Ambiente de Demonstração</h4>
+        <p class="footer-note">
+          Os pagamentos exibidos nesta aplicação operam em <strong>modo Sandbox</strong>,
+          registrando pedidos localmente em SQLite sem transações financeiras reais.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 Pombo Tech — Trabalho de Conclusão de Curso (TCC).</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="painel-acessibilidade" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-a11y">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2 id="titulo-modal-a11y"><span aria-hidden="true"></span> Preferências de Acessibilidade</h2>
+        <button type="button" class="btn-close-modal" data-close-modal="painel-acessibilidade" aria-label="Fechar painel de acessibilidade">✖️</button>
+      </div>
+
+      <div class="drawer-body">
+        <fieldset class="a11y-fieldset">
+          <legend>Modo de Visão e Daltonismo</legend>
+          <div class="a11y-theme-grid">
+            <button type="button" class="btn-a11y-option active" data-set-theme="padrao">
+              <strong>Padrão Pombo Tech</strong>
+              <span>Roxo #6410C9 + Amarelo #EBC800 (AAA)</span>
+            </button>
+            <button type="button" class="btn-a11y-option" data-set-theme="alto-contraste">
+              <strong>Alto Contraste</strong>
+              <span>Fundo preto puro, texto branco e foco amarelo</span>
+            </button>
+            <button type="button" class="btn-a11y-option" data-set-theme="protanopia">
+              <strong>Protanopia / Deuteranopia</strong>
+              <span>Otimizado para cegueira ao vermelho/verde</span>
+            </button>
+            <button type="button" class="btn-a11y-option" data-set-theme="tritanopia">
+              <strong>Tritanopia</strong>
+              <span>Otimizado para cegueira ao azul/amarelo</span>
+            </button>
+            <button type="button" class="btn-a11y-option" data-set-theme="escala-cinza">
+              <strong>Escala de Cinza (Acromatopsia)</strong>
+              <span>Monocromático + logotipo em tons de cinza</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <fieldset class="a11y-fieldset">
+          <legend>Tamanho da Tipografia</legend>
+          <div class="font-size-controls" role="group" aria-label="Ajustar tamanho do texto">
+            <button type="button" class="btn btn-outline" data-set-font="menor">A- (Menor)</button>
+            <button type="button" class="btn btn-primary" data-set-font="normal">A (Padrão)</button>
+            <button type="button" class="btn btn-outline" data-set-font="maior">A+ (Ampliado)</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="a11y-fieldset">
+          <legend>Movimento e Animações</legend>
+          <label class="checkbox-large">
+            <input type="checkbox" id="chk-reduzir-animacoes">
+            <span>Reduzir transições e animações da interface</span>
+          </label>
+        </fieldset>
+
+        <button type="button" id="btn-resetar-a11y" class="btn btn-secondary btn-block">
+          Restaurar Configurações Originais
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gaveta-filtro-simples" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="titulo-filtro-simples">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2 id="titulo-filtro-simples"><span aria-hidden="true"></span> Filtro Simples</h2>
+        <button type="button" class="btn-close-modal" data-close-modal="gaveta-filtro-simples" aria-label="Fechar filtro"></button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="filter-step-block">
+          <p class="step-indicator">Passo 1 de 2 — Escolha o tipo de produto:</p>
+          <div id="filtro-passo-categorias" class="filter-big-buttons-grid"></div>
+        </div>
+
+        <div id="filtro-passo-detalhes" class="filter-step-block hidden">
+          <div class="step-2-header">
+            <p class="step-indicator" id="label-passo-2">Passo 2 de 2 — Refine sua escolha:</p>
+            <button type="button" id="btn-voltar-categorias-filtro" class="btn-link-action">
+              ← Trocar categoria
+            </button>
+          </div>
+          <div id="container-filtros-dinamicos"></div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="filter-counter-live" aria-live="polite">
+          <strong id="contador-resultados-filtro">10</strong> produto(s) encontrado(s)
+        </div>
+        <div class="drawer-footer-actions">
+          <button type="button" id="btn-limpar-modal-filtro" class="btn btn-outline">
+            <span aria-hidden="true"></span> Limpar
+          </button>
+          <button type="button" id="btn-aplicar-modal-filtro" class="btn btn-primary">
+            <span aria-hidden="true"></span> Ver Resultados
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-produto" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-produto">
+    <div class="modal-card modal-card-lg">
+      <div class="drawer-header">
+        <h2 id="titulo-modal-produto">Detalhes do Produto</h2>
+        <button type="button" class="btn-close-modal" data-close-modal="modal-produto" aria-label="Fechar detalhes do produto"><i class="fa-sharp fa-solid fa-circle-xmark"></i></button>
+      </div>
+      <div id="conteudo-modal-produto" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="gaveta-carrinho" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="titulo-carrinho">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2 id="titulo-carrinho"><span aria-hidden="true"></span> Seu Carrinho</h2>
+
+        <button type="button" class="btn-close-modal" data-close-modal="gaveta-carrinho" aria-label="Fechar carrinho"><i class="fa-sharp fa-solid fa-circle-xmark"></i></button>
+      </div>
+      <div id="conteudo-carrinho" class="drawer-body"></div>
+      <div id="rodape-carrinho" class="drawer-footer hidden">
+        <div class="cart-totals">
+          <div>Subtotal: <strong id="carrinho-subtotal">R$ 0,00</strong></div>
+          <div class="pix-highlight">À vista no Pix (10% OFF): <strong id="carrinho-total-pix">R$ 0,00</strong></div>
+        </div>
+        <button type="button" id="btn-ir-checkout" class="btn btn-primary btn-block">
+          <span aria-hidden="true">✓</span> Finalizar Compra
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-checkout" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="titulo-checkout">
+    <div class="modal-card modal-card-lg">
+      <div class="drawer-header">
+        <h2 id="titulo-checkout"><span aria-hidden="true"></span> Checkout</h2>
+        <button type="button" class="btn-close-modal" data-close-modal="modal-checkout" aria-label="Fechar checkout"></button>
+      </div>
+      <div id="conteudo-checkout" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="modal-conta" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-conta">
+    <div class="modal-card">
+      <div class="drawer-header">
+        <h2 id="titulo-modal-conta"><span aria-hidden="true"></span> Conta Pombo Tech</h2>
+        <button type="button" class="btn-close-modal" data-close-modal="modal-conta" aria-label="Fechar janela de conta"><i class="fa-sharp fa-solid fa-circle-xmark"></i></button>
+      </div>
+      <div id="conteudo-modal-conta" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/accessibility.js"></script>
+  <script src="/js/carousel.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
