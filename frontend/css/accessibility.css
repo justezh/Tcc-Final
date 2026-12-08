@@ -120,3 +120,47 @@ html.reduce-motion *::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   CORREÇÃO DE BOTÕES E CARROSSEL NO MODO ALTO CONTRASTE
+   ========================================================================== */
+
+[data-theme="alto-contraste"] .condition-toggle-group,
+[data-theme="alto-contraste"] .carousel-slide,
+[data-theme="alto-contraste"] .product-card,
+[data-theme="alto-contraste"] .category-card {
+  background-color: #000000 !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Textos dentro do carrossel */
+[data-theme="alto-contraste"] .carousel-slide-title,
+[data-theme="alto-contraste"] .carousel-slide-info .section-desc,
+[data-theme="alto-contraste"] .carousel-slide-pix {
+  color: #ffffff !important;
+}
+
+[data-theme="alto-contraste"] .carousel-slide-price {
+  color: #ffe600 !important;
+}
+
+/* Botões "Novos", "Usados", Setas e Filtros */
+[data-theme="alto-contraste"] .btn-toggle-condition,
+[data-theme="alto-contraste"] .btn-carousel-arrow,
+[data-theme="alto-contraste"] .btn-outline,
+[data-theme="alto-contraste"] .chip-filter,
+[data-theme="alto-contraste"] .btn-header {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Botão ativo ("Novos" selecionado) e botões principais */
+[data-theme="alto-contraste"] .btn-toggle-condition.active,
+[data-theme="alto-contraste"] .chip-filter.active,
+[data-theme="alto-contraste"] .btn-primary {
+  background-color: #ffe600 !important;
+  color: #000000 !important;
+  border: 2px solid #ffe600 !important;
+  font-weight: 700 !important;
+}

@@ -117,7 +117,7 @@ def listar_categorias():
     rows = conn.execute(
         """
         SELECT c.id, c.slug, c.nome, c.descricao, c.icone,
-               COUNT(p.id) AS total_produtos
+            COUNT(p.id) AS total_produtos
         FROM categorias c
         LEFT JOIN produtos p ON p.categoria_slug = c.slug
         GROUP BY c.id
@@ -350,7 +350,7 @@ def obter_carrinho():
     rows = conn.execute(
         """
         SELECT ci.id, ci.produto_id, ci.quantidade,
-               p.nome, p.preco, p.condicao, p.estoque, p.imagem_url, p.categoria_slug
+            p.nome, p.preco, p.condicao, p.estoque, p.imagem_url, p.categoria_slug
         FROM carrinho_itens ci
         JOIN produtos p ON p.id = ci.produto_id
         WHERE ci.session_id = ?
@@ -687,7 +687,7 @@ def listar_trocas():
         rows = conn.execute(
             """
             SELECT t.*, p.nome AS produto_desejado_nome, p.preco AS produto_desejado_preco,
-                   p.imagem_url AS produto_desejado_imagem
+                p.imagem_url AS produto_desejado_imagem
             FROM trocas t
             JOIN produtos p ON p.id = t.produto_desejado_id
             ORDER BY t.id DESC
@@ -697,7 +697,7 @@ def listar_trocas():
         rows = conn.execute(
             """
             SELECT t.*, p.nome AS produto_desejado_nome, p.preco AS produto_desejado_preco,
-                   p.imagem_url AS produto_desejado_imagem
+                p.imagem_url AS produto_desejado_imagem
             FROM trocas t
             JOIN produtos p ON p.id = t.produto_desejado_id
             WHERE t.session_id = ? OR t.session_id = 'demo-session'

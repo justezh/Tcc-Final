@@ -1480,4 +1480,7 @@ img {
     max-width: 95%;
     margin: 1rem auto;
   }
+}/* Muda a cor apenas da descrição dentro do carrossel */
+.carousel-slide-info .section-desc {
+  color: #000000; /* troque pelo código da cor que desejar */
 }
