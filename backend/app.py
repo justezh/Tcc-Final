@@ -10,7 +10,7 @@ import re
 import string
 import sys
 from datetime import datetime
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
@@ -60,7 +60,9 @@ def obter_session_id() -> str:
     return sid_limpo or "visitante-padrao"
 
 
-def formatar_produto(produto_dict: Dict[str, Any]) -> Dict[str, Any]:
+def formatar_produto(produto_dict: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    if not produto_dict:
+        return {}
     """Deserializa o campo especificacoes_json e calcula valores à vista/parcelado."""
     specs = {}
     if produto_dict.get("especificacoes_json"):
